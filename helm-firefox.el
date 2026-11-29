@@ -120,7 +120,7 @@ DO NOT use `setq' to configure this variable."
              (lambda (_candidate)
                (let ((urls (helm-marked-candidates)))
                  (cl-loop for cand in urls
-                          do (helm-browse-url cand))))
+                          do (helm-browse-url-firefox cand))))
              "Copy Url"
              (lambda (url)
                (kill-new url)
@@ -158,7 +158,7 @@ After closing firefox, you will be able to browse your bookmarks."
   (helm :sources `(helm-source-firefox-bookmarks
                    ,(helm-build-dummy-source "DuckDuckgo"
                      :action (lambda (candidate)
-                               (helm-browse-url
+                               (helm-browse-url-firefox
                                 (format helm-surfraw-duckduckgo-url
                                         (url-hexify-string candidate))))))
         :truncate-lines t
