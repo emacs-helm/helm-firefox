@@ -36,6 +36,11 @@
 (defvar helm-firefox-bookmarks-regexp ">\\([^><]+.\\)</[aA]>")
 (defvar helm-firefox-history nil)
 
+(defcustom helm-firefox-default-sources '(helm-source-firefox-bookmarks
+                                          helm-source-duckduckgo-suggestions)
+  "The sources for helm-firefox."
+  :type '(repeat symbol))
+
 (defface helm-firefox-title
     '((t (:inherit font-lock-type-face)))
   "Face used for firefox bookmark titles."
@@ -155,12 +160,7 @@ user_pref(\"browser.bookmarks.autoExportHTML\", true);
 
 After closing firefox, you will be able to browse your bookmarks."
   (interactive)
-  (helm :sources `(helm-source-firefox-bookmarks
-                   ,(helm-build-dummy-source "DuckDuckgo"
-                     :action (lambda (candidate)
-                               (helm-browse-url-firefox
-                                (format helm-surfraw-duckduckgo-url
-                                        (url-hexify-string candidate))))))
+  (helm :sources helm-firefox-default-sources
         :truncate-lines t
         :buffer "*Helm Firefox*"
         :history 'helm-firefox-history))
